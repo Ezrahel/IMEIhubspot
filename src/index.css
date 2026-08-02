@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .glass-effect {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(227, 191, 177, 0.3);
+    box-shadow: 0 4px 20px -2px rgba(21, 28, 39, 0.04);
+  }
+
+  .ambient-shadow {
+    box-shadow: 0 4px 20px -2px rgba(21, 28, 39, 0.04), 0 2px 10px -2px rgba(21, 28, 39, 0.02);
+  }
+
+  .form-input-focus:focus {
+    outline: none;
+    border-color: #a33e00;
+    box-shadow: 0 0 0 1px #a33e00;
+  }
+
+  .status-aura {
+    box-shadow: 0 0 20px 4px rgba(16, 185, 129, 0.2);
+  }
+
+  .btn-primary-glow {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 14px 0 rgba(163, 62, 0, 0.25);
+  }
+
+  .btn-primary-glow:hover {
+    box-shadow: 0 6px 22px 0 rgba(163, 62, 0, 0.38);
+    transform: translateY(-2px);
+  }
+
+  .btn-primary-glow:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 2px 8px 0 rgba(163, 62, 0, 0.2);
+  }
+
+  .btn-secondary-glass {
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  }
+
+  .btn-secondary-glass:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary-glass:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .shimmer-effect {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer-effect::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      60deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.25) 50%,
+      transparent 70%
+    );
+    transform: rotate(30deg) translateX(-100%);
+    transition: transform 0.65s ease-in-out;
+  }
+
+  .shimmer-effect:hover::after {
+    transform: rotate(30deg) translateX(100%);
+  }
+
+  .timeline-line::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 24px;
+    bottom: 0;
+    width: 2px;
+    background: #e3bfb1;
+    opacity: 0.35;
+  }
+
+  .timeline-item:last-child .timeline-line::before {
+    display: none;
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.05); }
+}
+
+.pulse-active {
+  animation: pulse-soft 2.5s infinite ease-in-out;
+}
+
+@keyframes subtle-float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+  100% { transform: translateY(0px); }
+}
+
+.float-animation {
+  animation: subtle-float 4s ease-in-out infinite;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #dfe0e0;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c6c6c7;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "IMEIhubspot",
+  "description": "Unified Device Theft Prevention, IMEI Registry & Incident Recovery Platform (interactive product demo). Frontend React SPA with an optional Express + Gemini API server.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

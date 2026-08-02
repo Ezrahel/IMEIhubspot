@@ -93,7 +93,7 @@ export const DevicesView: React.FC<DevicesViewProps> = ({
           </span>
           <button
             onClick={() => setFilterStatus('all')}
-            className={`px-3 py-1.5 rounded-lg transition-colors ${
+            className={`px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap shrink-0 ${
               filterStatus === 'all' ? 'bg-primary text-white font-bold' : 'bg-white text-secondary hover:text-on-surface'
             }`}
           >
@@ -101,7 +101,7 @@ export const DevicesView: React.FC<DevicesViewProps> = ({
           </button>
           <button
             onClick={() => setFilterStatus('synced')}
-            className={`px-3 py-1.5 rounded-lg transition-colors ${
+            className={`px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap shrink-0 ${
               filterStatus === 'synced' ? 'bg-primary text-white font-bold' : 'bg-white text-secondary hover:text-on-surface'
             }`}
           >
@@ -109,7 +109,7 @@ export const DevicesView: React.FC<DevicesViewProps> = ({
           </button>
           <button
             onClick={() => setFilterStatus('reported_stolen')}
-            className={`px-3 py-1.5 rounded-lg transition-colors ${
+            className={`px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap shrink-0 ${
               filterStatus === 'reported_stolen' ? 'bg-rose-600 text-white font-bold' : 'bg-white text-rose-700 hover:bg-rose-50'
             }`}
           >
@@ -130,23 +130,23 @@ export const DevicesView: React.FC<DevicesViewProps> = ({
                 : 'border-outline-variant/30'
             }`}
           >
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3">
-                <div className="p-3 bg-surface-container-high rounded-2xl">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="p-3 bg-surface-container-high rounded-2xl shrink-0">
                   {getDeviceIcon(device.type)}
                 </div>
-                <div>
-                  <h3 className="font-bold text-base text-on-surface">{device.name}</h3>
-                  <p className="text-xs text-secondary font-mono">{device.specs}</p>
+                <div className="min-w-0">
+                  <h3 className="font-bold text-base text-on-surface truncate">{device.name}</h3>
+                  <p className="text-xs text-secondary font-mono truncate">{device.specs}</p>
                 </div>
               </div>
 
               {device.status === 'reported_stolen' ? (
-                <span className="bg-rose-600 text-white text-[10px] uppercase font-extrabold px-2.5 py-1 rounded-full animate-pulse">
+                <span className="bg-rose-600 text-white text-[10px] uppercase font-extrabold px-2.5 py-1 rounded-full animate-pulse shrink-0">
                   STOLEN
                 </span>
               ) : (
-                <span className="bg-emerald-100 text-emerald-800 text-[10px] uppercase font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
+                <span className="bg-emerald-100 text-emerald-800 text-[10px] uppercase font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shrink-0">
                   <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                   PROTECTED
                 </span>
@@ -154,21 +154,21 @@ export const DevicesView: React.FC<DevicesViewProps> = ({
             </div>
 
             <div className="space-y-2 text-xs text-secondary pt-2 border-t border-outline-variant/20">
-              <div className="flex justify-between">
-                <span>IMEI Passport:</span>
-                <span className="font-mono font-bold text-on-surface">{device.imei}</span>
+              <div className="flex justify-between gap-2">
+                <span className="shrink-0">IMEI Passport:</span>
+                <span className="font-mono font-bold text-on-surface text-right break-all">{device.imei}</span>
               </div>
-              <div className="flex justify-between">
-                <span>Serial Number:</span>
-                <span className="font-mono text-on-surface">{device.serialNumber}</span>
+              <div className="flex justify-between gap-2">
+                <span className="shrink-0">Serial Number:</span>
+                <span className="font-mono text-on-surface text-right break-all">{device.serialNumber}</span>
               </div>
-              <div className="flex justify-between">
-                <span>Last Telemetry Sync:</span>
-                <span className="font-semibold text-emerald-700">{device.lastSync}</span>
+              <div className="flex justify-between gap-2">
+                <span className="shrink-0">Last Telemetry Sync:</span>
+                <span className="font-semibold text-emerald-700 text-right shrink-0">{device.lastSync}</span>
               </div>
-              <div className="flex justify-between">
-                <span>Last Location:</span>
-                <span className="text-on-surface truncate max-w-[160px]">{device.location}</span>
+              <div className="flex justify-between gap-2">
+                <span className="shrink-0">Last Location:</span>
+                <span className="text-on-surface truncate max-w-[160px] text-right">{device.location}</span>
               </div>
             </div>
 

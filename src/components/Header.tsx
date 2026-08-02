@@ -34,29 +34,29 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="bg-surface/85 backdrop-blur-xl border-b border-outline-variant/30 docked full-width top-0 sticky z-50 shadow-sm h-20 transition-all">
-      <div className="flex justify-between items-center w-full px-4 sm:px-6 lg:px-10 h-full max-w-[1440px] mx-auto">
+      <div className="flex justify-between items-center w-full px-3 sm:px-6 lg:px-10 h-full max-w-[1440px] mx-auto">
         
         {/* Left Brand & Navigation */}
-        <div className="flex items-center gap-6 lg:gap-8">
+        <div className="flex items-center gap-4 lg:gap-8 min-w-0">
           <button 
             onClick={() => onNavigate('landing')}
-            className="flex items-center gap-3 group cursor-pointer text-left"
+            className="flex items-center gap-2.5 sm:gap-3 group cursor-pointer text-left shrink-0"
             id="brand-logo-btn"
           >
-            <div className="w-9.5 h-9.5 bg-primary rounded-xl flex items-center justify-center shadow-md shadow-primary/20 group-hover:scale-105 transition-transform shrink-0">
-              <Shield className="w-5 h-5 text-on-primary fill-on-primary" />
+            <div className="w-8 h-8 sm:w-9.5 sm:h-9.5 bg-primary rounded-xl flex items-center justify-center shadow-md shadow-primary/20 group-hover:scale-105 transition-transform shrink-0">
+              <Shield className="w-4 h-4 sm:w-5 sm:h-5 text-on-primary fill-on-primary" />
             </div>
             <div className="flex flex-col">
-              <span className="font-headline-md text-lg sm:text-xl lg:text-2xl font-extrabold text-primary tracking-tight leading-none group-hover:opacity-90 transition-opacity">
+              <span className="font-headline-md text-base sm:text-xl lg:text-2xl font-extrabold text-primary tracking-tight leading-none group-hover:opacity-90 transition-opacity">
                 IMEIhubspot
               </span>
-              <span className="text-[10px] text-secondary font-bold tracking-widest uppercase leading-tight mt-0.5">
+              <span className="hidden sm:block text-[10px] text-secondary font-bold tracking-widest uppercase leading-tight mt-0.5">
                 Global Security
               </span>
             </div>
           </button>
 
-          <nav className="hidden md:flex items-center gap-1 lg:gap-2 whitespace-nowrap">
+          <nav className="hidden lg:flex items-center gap-1 lg:gap-2 whitespace-nowrap">
             <button
               onClick={() => onNavigate('landing')}
               className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
@@ -106,26 +106,28 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* Right Action Tools */}
-        <div className="flex items-center gap-2.5 sm:gap-3.5 whitespace-nowrap shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 lg:gap-3.5 whitespace-nowrap shrink-0">
           
           {/* Quick Action button */}
           <button
             onClick={onOpenAddDevice}
-            className="flex items-center gap-1.5 bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition-all border border-outline-variant/30 active:scale-95 whitespace-nowrap cursor-pointer shrink-0"
+            className="flex items-center justify-center gap-1.5 bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-xs sm:text-sm font-semibold px-2.5 sm:px-3 py-2 rounded-xl transition-all border border-outline-variant/30 active:scale-95 whitespace-nowrap cursor-pointer shrink-0"
             id="register-device-btn"
+            aria-label="Add Device"
           >
             <PlusCircle className="w-4 h-4 text-primary shrink-0" />
-            <span>Add Device</span>
+            <span className="hidden sm:inline">Add Device</span>
           </button>
 
           {/* Recovery CTA Header Button */}
           <button
             onClick={() => onNavigate('select-device')}
-            className="bg-primary text-on-primary text-xs sm:text-sm font-bold px-3.5 sm:px-4 py-2 rounded-xl shadow-md shadow-primary/20 hover:bg-primary-container transition-all active:scale-95 flex items-center gap-1.5 whitespace-nowrap cursor-pointer shrink-0"
+            className="bg-primary text-on-primary text-xs sm:text-sm font-bold px-2.5 sm:px-4 py-2 rounded-xl shadow-md shadow-primary/20 hover:bg-primary-container transition-all active:scale-95 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer shrink-0"
             id="report-theft-header-btn"
+            aria-label="Report Theft"
           >
             <AlertTriangle className="w-4 h-4 shrink-0" />
-            <span>Report Theft</span>
+            <span className="hidden sm:inline">Report Theft</span>
           </button>
 
           {/* Notifications bell */}
@@ -140,7 +142,7 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
 
             {showNotifs && (
-              <div className="absolute right-0 mt-2 w-80 bg-surface-container-lowest border border-outline-variant/30 rounded-2xl shadow-xl p-4 z-50 ambient-shadow">
+              <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] bg-surface-container-lowest border border-outline-variant/30 rounded-2xl shadow-xl p-4 z-50 ambient-shadow">
                 <div className="flex items-center justify-between pb-2 mb-2 border-b border-outline-variant/20">
                   <span className="font-bold text-sm text-on-surface">Notifications</span>
                   <span className="text-xs text-primary font-semibold">2 new</span>
@@ -171,7 +173,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="relative">
             <button
               onClick={() => setShowProfileMenu(!showProfileMenu)}
-              className="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center border-2 border-primary/30 overflow-hidden shadow-sm hover:ring-2 hover:ring-primary/40 transition-all cursor-pointer"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-surface-container-highest flex items-center justify-center border-2 border-primary/30 overflow-hidden shadow-sm hover:ring-2 hover:ring-primary/40 transition-all cursor-pointer"
             >
               <img
                 src="/img/avatar-user.jpg"
@@ -181,7 +183,7 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
 
             {showProfileMenu && (
-              <div className="absolute right-0 mt-2 w-60 bg-surface-container-lowest border border-outline-variant/30 rounded-2xl shadow-xl p-3 z-50 ambient-shadow">
+              <div className="absolute right-0 mt-2 w-60 max-w-[calc(100vw-2rem)] bg-surface-container-lowest border border-outline-variant/30 rounded-2xl shadow-xl p-3 z-50 ambient-shadow">
                 <div className="px-3 py-2 border-b border-outline-variant/20 mb-1">
                   <p className="font-bold text-sm text-on-surface">Ademola Olushola</p>
                   <p className="text-xs text-secondary">Ademolaolushola024@gmail.com</p>
@@ -216,7 +218,8 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Mobile menu toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-secondary hover:bg-surface-container-high rounded-lg"
+            className="lg:hidden p-2 text-secondary hover:bg-surface-container-high rounded-lg"
+            aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -226,7 +229,7 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Mobile Navigation Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-surface-container-lowest border-b border-outline-variant/30 px-6 py-4 space-y-3 animate-in slide-in-from-top-2">
+        <div className="lg:hidden bg-surface-container-lowest border-b border-outline-variant/30 px-6 py-4 space-y-3 animate-in slide-in-from-top-2">
           <button
             onClick={() => { onNavigate('landing'); setMobileMenuOpen(false); }}
             className="w-full text-left py-2 text-sm font-semibold text-on-surface hover:text-primary"

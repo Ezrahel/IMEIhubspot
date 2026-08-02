@@ -42,8 +42,8 @@ export const AddDeviceModal: React.FC<AddDeviceModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in">
-      <div className="bg-white border border-outline-variant/30 rounded-[32px] p-6 sm:p-8 max-w-lg w-full space-y-6 shadow-2xl relative">
+    <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 overflow-y-auto bg-black/50 backdrop-blur-sm animate-in fade-in">
+      <div className="bg-white border border-outline-variant/30 rounded-[32px] p-5 sm:p-8 max-w-lg w-full space-y-6 shadow-2xl relative max-h-[calc(100vh-2rem)] overflow-y-auto">
         
         <div className="flex justify-between items-center border-b border-outline-variant/20 pb-4">
           <div className="flex items-center gap-2">

@@ -21,8 +21,8 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in">
-      <div className="bg-white rounded-[32px] p-6 sm:p-8 max-w-2xl w-full space-y-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 overflow-y-auto bg-black/60 backdrop-blur-sm animate-in fade-in">
+      <div className="bg-white rounded-[32px] p-5 sm:p-8 max-w-2xl w-full space-y-6 shadow-2xl relative max-h-[calc(100vh-2rem)] overflow-y-auto">
         
         {/* Header Actions */}
         <div className="flex justify-between items-center border-b border-outline-variant/20 pb-4">
@@ -67,7 +67,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 bg-surface-container-low p-4 rounded-xl text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-surface-container-low p-4 rounded-xl text-xs">
             <div>
               <p className="text-[10px] text-secondary font-bold uppercase">Asset Name</p>
               <p className="font-bold text-sm text-on-surface">{report.deviceName}</p>

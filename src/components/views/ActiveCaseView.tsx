@@ -62,7 +62,7 @@ export const ActiveCaseView: React.FC<ActiveCaseViewProps> = ({
       {/* Case Header & Quick Actions */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-surface-container-low p-6 rounded-[28px] border border-outline-variant/30">
         <div>
-          <div className="flex items-center gap-3 mb-1">
+          <div className="flex flex-wrap items-center gap-3 mb-1">
             <span className="font-mono text-xs font-bold text-primary tracking-wider uppercase">
               CASE FILE {currentCase.caseId}
             </span>
@@ -194,9 +194,9 @@ export const ActiveCaseView: React.FC<ActiveCaseViewProps> = ({
                   )}
 
                   <div className="space-y-1">
-                    <div className="flex items-center justify-between">
-                      <span className="font-bold text-sm text-on-surface">{item.title}</span>
-                      <span className="text-[10px] font-mono text-secondary">{item.timestamp}</span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-bold text-sm text-on-surface min-w-0">{item.title}</span>
+                      <span className="text-[10px] font-mono text-secondary shrink-0">{item.timestamp}</span>
                     </div>
                     
                     <p className="text-xs text-secondary leading-relaxed">{item.description}</p>

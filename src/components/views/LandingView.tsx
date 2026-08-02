@@ -55,7 +55,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onSelectPl
       
       {/* Hero Section */}
       <section className="relative min-h-[80vh] flex items-center overflow-hidden pt-8 lg:pt-12">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center relative z-10">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 w-full grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center relative z-10">
           
           <div className="space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 text-xs font-bold tracking-wide">
@@ -108,7 +108,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onSelectPl
           </div>
 
           {/* Futuristic 3D Device Image Showcase */}
-          <div className="relative h-[480px] sm:h-[540px] flex items-center justify-center">
+          <div className="relative h-72 sm:h-96 lg:h-[540px] flex items-center justify-center">
             <div className="absolute inset-0 bg-primary/10 rounded-full blur-[100px] transform scale-125 animate-pulse"></div>
             <div className="relative z-20 w-full max-w-sm aspect-[3/4] glass-card rounded-[32px] overflow-hidden p-2 group transition-all duration-500 hover:rotate-1 hover:scale-[1.02] shadow-2xl">
               <img

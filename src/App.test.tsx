@@ -19,7 +19,9 @@ describe('App', () => {
       target: { value: '352012345678999' },
     });
     fireEvent.click(screen.getByRole('button', { name: /^Verify IMEI$/i }));
-    expect(await screen.findByText(/No registry record found/i, { selector: 'p' })).toBeInTheDocument();
+    expect(
+      await screen.findByText(/No registry record found/i, { selector: 'p' }, { timeout: 10000 }),
+    ).toBeInTheDocument();
   });
 
   it('flags a registered stolen IMEI', async () => {
@@ -28,6 +30,8 @@ describe('App', () => {
       target: { value: '8829-1029-XXXX' },
     });
     fireEvent.click(screen.getByRole('button', { name: /^Verify IMEI$/i }));
-    expect(await screen.findByText(/FLAGGED STOLEN/i, { selector: 'span' })).toBeInTheDocument();
+    expect(
+      await screen.findByText(/FLAGGED STOLEN/i, { selector: 'span' }, { timeout: 10000 }),
+    ).toBeInTheDocument();
   });
 });

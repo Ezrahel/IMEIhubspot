@@ -115,17 +115,17 @@ export const SelectDeviceView: React.FC<SelectDeviceViewProps> = ({
                   </div>
 
                   <div className="space-y-2 text-xs text-secondary pt-3 border-t border-outline-variant/20">
-                    <div className="flex justify-between">
-                      <span>Serial:</span>
-                      <span className="font-mono text-on-surface font-semibold">{device.serialNumber}</span>
+                    <div className="flex justify-between gap-2">
+                      <span className="shrink-0">Serial:</span>
+                      <span className="font-mono text-on-surface font-semibold text-right break-all">{device.serialNumber}</span>
                     </div>
-                    <div className="flex justify-between">
-                      <span>Specs:</span>
-                      <span className="text-on-surface truncate max-w-[140px]">{device.specs}</span>
+                    <div className="flex justify-between gap-2">
+                      <span className="shrink-0">Specs:</span>
+                      <span className="text-on-surface truncate max-w-[140px] text-right">{device.specs}</span>
                     </div>
-                    <div className="flex justify-between items-center pt-1">
-                      <span>Last Network Sync:</span>
-                      <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                    <div className="flex justify-between items-center gap-2 pt-1">
+                      <span className="shrink-0">Last Network Sync:</span>
+                      <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 whitespace-nowrap shrink-0">
                         {device.lastSync}
                       </span>
                     </div>

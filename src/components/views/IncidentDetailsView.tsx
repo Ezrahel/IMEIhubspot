@@ -187,8 +187,8 @@ export const IncidentDetailsView: React.FC<IncidentDetailsViewProps> = ({
             </div>
 
             {draft.rewardEnabled && (
-              <div className="flex items-center gap-4 bg-primary/5 p-4 rounded-2xl border border-primary/20">
-                <div className="p-3 bg-primary text-on-primary rounded-xl font-bold text-lg">$</div>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4 bg-primary/5 p-4 rounded-2xl border border-primary/20">
+                <div className="p-3 bg-primary text-on-primary rounded-xl font-bold text-lg shrink-0 self-start sm:self-auto">$</div>
                 <div className="flex-grow">
                   <label className="block text-xs font-bold text-on-surface mb-1">Reward Amount (USD Equivalent)</label>
                   <input
@@ -200,7 +200,7 @@ export const IncidentDetailsView: React.FC<IncidentDetailsViewProps> = ({
                     step={50}
                   />
                 </div>
-                <div className="text-right">
+                <div className="text-left sm:text-right shrink-0">
                   <p className="text-[10px] text-secondary font-bold uppercase">Estimated Value</p>
                   <p className="text-xs font-mono font-bold text-primary">₦{(draft.rewardAmount * 1550).toLocaleString()}</p>
                 </div>

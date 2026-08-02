@@ -155,7 +155,7 @@ export function App() {
     currentView === 'active-case';
 
   return (
-    <div className="min-h-screen bg-surface font-sans text-on-surface flex flex-col selection:bg-primary/20 selection:text-primary">
+    <div className="min-h-screen bg-surface font-sans text-on-surface flex flex-col overflow-x-clip selection:bg-primary/20 selection:text-primary">
       <Header
         currentView={currentView}
         onNavigate={handleNavigate}
